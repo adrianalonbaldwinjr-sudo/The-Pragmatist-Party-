@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Pragmatist Party — The Platinum Standard</title>
+  <style>
+    :root {
+      --bg: #08080a;
+      --surface: #111115;
+      --surface-2: #18181f;
+      --border: #2a2a35;
+      --crimson: #e11d48;
+      --crimson-bright: #ff2a55;
+      --crimson-dim: rgba(225, 29, 72, 0.16);
+      --text: #f4f4f6;
+      --muted: #b3b3c2;
+      --gold: #f59e0b;
+      --emerald: #10b981;
+      --slate: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      line-height: 1.65;
+    }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(8, 8, 10, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text);
+      font-size: 1rem;
+    }
+
+    .brand-title span {
+      color: var(--crimson-bright);
+    }
+
+    nav.quick-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.85rem;
+    }
+
+    nav.quick-nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+    }
+
+    nav.quick-nav a:hover {
+      color: var(--text);
+      border-color: var(--crimson);
+      background: var(--crimson-dim);
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      border: 1px solid var(--crimson);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .mode-switch button {
+      background: transparent;
+      color: var(--muted);
+      border: none;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-switch button.active {
+      background: var(--crimson);
+      color: #fff;
+    }
+
+    .hero {
+      border-bottom: 2px solid var(--crimson);
+      padding: 48px 20px;
+      background: radial-gradient(circle at top right, rgba(225, 29, 72, 0.22), transparent 55%);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .eyebrow {
+      color: var(--crimson-bright);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 800;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .vision-quote {
+      font-size: 1.15rem;
+      color: #ffd6de;
+      border-left: 4px solid var(--crimson-bright);
+      padding-left: 14px;
+      margin: 16px 0;
+    }
+
+    section.block {
+      padding: 44px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      color: #fff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 24px;
+      background: var(--crimson-bright);
+      border-radius: 3px;
+    }
+
+    .lead {
+      color: var(--muted);
+      margin-bottom: 22px;
+      max-width: 820px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-crimson {
+      border-color: rgba(225, 29, 72, 0.55);
+      background: linear-gradient(180deg, rgba(225, 29, 72, 0.09), var(--surface) 45%);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .toggle-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+
+    .btn {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      border-color: var(--crimson-bright);
+    }
+
+    .btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson-bright);
+      color: #fff;
+    }
+
+    ul.clean-list {
+      padding-left: 20px;
+      color: var(--text);
+    }
+
+    ul.clean-list li {
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--crimson-dim);
+      color: var(--crimson-bright);
+      border: 1px solid rgba(255, 42, 85, 0.35);
+      margin-bottom: 8px;
+    }
+
+    .slider-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--crimson-bright);
+      margin: 12px 0 18px;
+      cursor: pointer;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--crimson-bright);
+      margin-top: 4px;
+    }
+
+    .compass-wrap {
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .compass-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .compass-grid {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      border: 2px solid var(--crimson-bright);
+      border-radius: 12px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
+    }
+
+    .quad {
+      padding: 10px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: flex;
+    }
+
+    .q-tl { background: rgba(225, 29, 72, 0.24); align-items: flex-start; justify-content: flex-start; color: #ff9bb0; }
+    .q-tr { background: rgba(100, 116, 139, 0.28); align-items: flex-start; justify-content: flex-end; text-align: right; color: #cbd5e1; }
+    .q-bl { background: rgba(16, 185, 129, 0.22); align-items: flex-end; justify-content: flex-start; color: #6ee7b7; }
+    .q-br { background: rgba(245, 158, 11, 0.24); align-items: flex-end; justify-content: flex-end; text-align: right; color: #fcd34d; }
+
+    .axis-h {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+    }
+
+    .axis-v {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: rgba(255, 255, 255, 0.55);
+      pointer-events: none;
+    }
+
+    .compass-marker {
+      position: absolute;
+      left: 66%;
+      top: 64%;
+      transform: translate(-50%, -50%);
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--crimson-bright);
+      border: 3px solid #ffffff;
+      box-shadow: 0 0 18px var(--crimson-bright);
+      z-index: 5;
+    }
+
+    .compass-tag {
+      position: absolute;
+      left: 66%;
+      top: calc(64% + 18px);
+      transform: translateX(-50%);
+      background: #08080a;
+      border: 1px solid var(--crimson-bright);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      z-index: 6;
+    }
+
+    .axis-label-top, .axis-label-bottom {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      text-align: center;
+      margin: 6px 0;
+    }
+
+    .track-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border-left: 3px solid var(--crimson);
+      font-size: 0.92rem;
+      color: #e2e2ec;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    input[type="text"]:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--crimson-bright);
+    }
+
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip.selected {
+      background: var(--crimson-dim);
+      border-color: var(--crimson-bright);
+      color: #fff;
+    }
+
+    .post-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .post-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .post-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      align-items: center;
+    }
+
+    .comment-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .comment-item {
+      background: var(--surface-2);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      background: var(--surface);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-title">THE PRAGMATIST PARTY <span>// PLATINUM STANDARD</span></div>
+    <nav class="quick-nav">
+      <a href="#preamble">Preamble</a>
+      <a href="#paget">PAGET</a>
+      <a href="#pillars">Six Pillars</a>
+      <a href="#compass">Political Compass</a>
+      <a href="#culture-of-life">Life &amp; Borders</a>
+      <a href="#tax-engine">120% Tax Engine</a>
+      <a href="#infrastructure">Infrastructure</a>
+      <a href="#blueprint-lab">Blueprint Lab</a>
+    </nav>
+    <div class="mode-switch" role="group" aria-label="Communication Mode">
+      <button id="btn-everyday" class="active" onclick="setTrack('everyday')">Everyday View</button>
+      <button id="btn-policy" onclick="setTrack('policy')">Policy &amp; Creed</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="container">
+      <div class="eyebrow">Radical Working-Class Systems Engineering</div>
+      <h1>The Pragmatist Party — The Platinum Standard</h1>
+      <p class="vision-quote">"Leading America, Protecting the Planet, Elevating the People."</p>
+      <p class="lead" data-everyday>
+        Real solutions built for everyday workers, families, and neighbors—combining market incentives, practical launchpads, strong borders, and clear moral principles without political noise.
+      </p>
+      <p class="lead hidden" data-policy>
+        A unified right-center technocratic and pragmatic supply-side populist architecture integrating PAGET, the 120% Corporate Super-Tax Credit, the Culture of Life, Border Sovereignty, and Compassionate Stewardship.
+      </p>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 1. TRUE FREEDOM PREAMBLE & CREED -->
+    <section id="preamble" class="block">
+      <span class="badge">Ideological Creed &amp; Preamble</span>
+      <h2>The "True Freedom" Preamble</h2>
+      <div class="card card-crimson">
+        <p style="margin-bottom: 12px;">
+          <strong>True freedom</strong> is neither the freedom to be abandoned nor the freedom to be controlled by a distant bureaucracy. True freedom requires two pillars working together: <strong>Freedom of Action</strong> and <strong>Freedom from Structural Ruin</strong>.
+        </p>
+        <p style="margin-bottom: 12px;">
+          We believe every human life has sacred, inherent dignity—from the unborn child to the working parent building a future. We believe a nation is a home, and every home needs strong, clear doors: sovereign borders that protect families while welcoming legal trade and good neighbors.
+        </p>
+        <p>
+          We reject the false choice between cold neglect and endless government dependency, uniting moral conviction with hard engineering and measurable results.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Radical Working-Class Root</h3>
+          <p style="margin-top: 8px; color: var(--muted);">
+            Focused on the root of everyday working life—practical tools, real wages, housing, healthcare launchpads, and measurable ROI rather than partisan theater.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Two Freedoms Working Together</h3>
+          <p style="margin-top: 8px; color: var(--muted);">
+            <strong>Freedom of Action</strong> (initiative, enterprise, family choice) paired with <strong>Freedom from Structural Ruin</strong> (guardrails against catastrophic shocks without permanent dependency).
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PAGET FRAMEWORK -->
+    <section id="paget" class="block">
+      <span class="badge">Continental Grid &amp; Sibling Alliance</span>
+      <h2>PAGET Framework (20-Year North American Sibling Alliance)</h2>
+      <p class="lead">
+        PAGET serves as the continental structural floor bridging the 5-to-10-year domestic mineral refining buildout across North America under USMCA rules while keeping domestic R&amp;D and manufacturing rooted at home.
+      </p>
+
+      <div class="toggle-bar">
+        <button id="paget-all-btn" class="btn active" onclick="setPagetMode('all')">All Together</button>
+        <button id="paget-p-btn" class="btn" onclick="setPagetMode('P')">P — Pragmatic Progress</button>
+        <button id="paget-a-btn" class="btn" onclick="setPagetMode('A')">A — American Dominance</button>
+        <button id="paget-g-btn" class="btn" onclick="setPagetMode('G')">G — Global Prosperity</button>
+        <button id="paget-e-btn" class="btn" onclick="setPagetMode('E')">E — People-First Economics</button>
+        <button id="paget-t-btn" class="btn" onclick="setPagetMode('T')">T — Technologicalism Over Dogma</button>
+      </div>
+
+      <div id="paget-all" class="grid-3">
+        <div class="card">
+          <div class="badge">P</div>
+          <h3>Pragmatic Progress / Environmental Healing</h3>
+          <p style="margin-top: 6px; color: var(--muted);">Practical engineering that lowers cost of living while cutting waste—bio-concrete, VO2-x smart roofs, sodium-ion storage, and urban forestry.</p>
+        </div>
+        <div class="card">
+          <div class="badge">A</div>
+          <h3>American National Dominance</h3>
+          <p style="margin-top: 6px; color: var(--muted);">20-year North American Sibling Alliance with Canada and Mexico bridging mineral refining gaps while keeping IP and advanced fabrication on U.S. soil.</p>
+        </div>
+        <div class="card">
+          <div class="badge">G</div>
+          <h3>Global Prosperity</h3>
+          <p style="margin-top: 6px; color: var(--muted);">Proactive infrastructure and energy exports backed by the 4% domestic return floor and the Crisis Override Protocol during global emergencies.</p>
+        </div>
+        <div class="card">
+          <div class="badge">E</div>
+          <h3>People-First Economics</h3>
+          <p style="margin-top: 6px; color: var(--muted);">Time-bound launchpads—worker HSAs, starter housing deregulation, $2 AI-routed micro-transit, and 60–90 day transitional shelters—instead of endless dependency.</p>
+        </div>
+        <div class="card">
+          <div class="badge">T</div>
+          <h3>Technologicalism Over Dogma</h3>
+          <p style="margin-top: 6px; color: var(--muted);">Judging policies by hard math, physical science, and real-world ROI rather than stale ideological slogans.</p>
+        </div>
+      </div>
+
+      <div id="paget-single" class="card card-crimson hidden"></div>
+    </section>
+
+    <!-- 3. SIX PILLARS -->
+    <section id="pillars" class="block">
+      <span class="badge">Load-Bearing Columns</span>
+      <h2>The Six Pillars</h2>
+      <p class="lead">Toggle between viewing all six pillars together or inspecting one column at a time.</p>
+
+      <div class="toggle-bar">
+        <button id="pillar-all-btn" class="btn active" onclick="setPillarMode('all')">All Six Pillars</button>
+        <button id="pillar-1-btn" class="btn" onclick="setPillarMode('1')">1. Culture of Life</button>
+        <button id="pillar-2-btn" class="btn" onclick="setPillarMode('2')">2. Border Sovereignty</button>
+        <button id="pillar-3-btn" class="btn" onclick="setPillarMode('3')">3. Compassionate Stewardship</button>
+        <button id="pillar-4-btn" class="btn" onclick="setPillarMode('4')">4. Continental Trade &amp; R&amp;D</button>
+        <button id="pillar-5-btn" class="btn" onclick="setPillarMode('5')">5. Supply-Side Infrastructure</button>
+        <button id="pillar-6-btn" class="btn" onclick="setPillarMode('6')">6. Launchpads Over Dependency</button>
+      </div>
+
+      <div id="pillars-all" class="grid-3">
+        <div class="card"><h3>1. Culture of Life</h3><p style="margin-top:6px;color:var(--muted);">Moral logic for unborn dignity, medical emergency distinction, pre-vetted Ready Family adoption, and expectant mother support.</p></div>
+        <div class="card"><h3>2. Border Sovereignty</h3><p style="margin-top:6px;color:var(--muted);">The Home Door Doctrine: physical security, rule of law, protecting working-class wages, and orderly front-door trade.</p></div>
+        <div class="card"><h3>3. Compassionate Stewardship</h3><p style="margin-top:6px;color:var(--muted);">The Phalanx Principle ($100M+ corporate incentives) paired with the Wheelchair Principle (bounded neighbor aid).</p></div>
+        <div class="card"><h3>4. Continental Trade &amp; R&amp;D</h3><p style="margin-top:6px;color:var(--muted);">20-year PAGET integration, cryptographic supply-chain passports, USMCA origin enforcement, and American IP/fabrication leadership.</p></div>
+        <div class="card"><h3>5. Supply-Side Infrastructure</h3><p style="margin-top:6px;color:var(--muted);">Self-healing bio-concrete, passive thermal roofs, decentralized solar, sodium-ion storage, and high-yield urban trees.</p></div>
+        <div class="card"><h3>6. Launchpads Over Dependency</h3><p style="margin-top:6px;color:var(--muted);">Worker HSAs, 60–90 day transitional shelters, starter-home zoning relief, and $2 micro-transit designed to build self-reliance.</p></div>
+      </div>
+
+      <div id="pillar-single" class="card card-crimson hidden"></div>
+    </section>
+
+    <!-- 4. POLITICAL COMPASS DIAGRAM & AXES -->
+    <section id="compass" class="block">
+      <span class="badge">Political Compass</span>
+      <h2>Where The Pragmatist Party Stands on the Political Compass</h2>
+      <p class="lead">
+        Plotted in the <strong>Center-Right / Moderate Libertarian</strong> zone (<em>Pragmatic Supply-Side Populism</em>), paired with the two 21st-century Pragmatist Compass axes.
+      </p>
+
+      <div class="compass-wrap">
+        <div>
+          <div class="axis-label-top">▲ Authoritarian</div>
+          <div class="compass-grid" aria-label="Political Compass Diagram showing The Pragmatist Party in Center-Right / Moderate Libertarian">
+            <div class="quad q-tl">Authoritarian Left</div>
+            <div class="quad q-tr">Authoritarian Right</div>
+            <div class="quad q-bl">Libertarian Left</div>
+            <div class="quad q-br">Libertarian Right</div>
+            <div class="axis-h"></div>
+            <div class="axis-v"></div>
+            <div class="compass-marker" title="The Pragmatist Party — Center-Right / Moderate Libertarian"></div>
+            <div class="compass-tag">The Pragmatist Party</div>
+          </div>
+          <div class="axis-label-bottom">▼ Libertarian / Civic Liberty</div>
+          <div style="display:flex;justify-content:space-between;font-size:0.78rem;color:var(--muted);font-weight:700;">
+            <span>◀ Economic Left</span>
+            <span>Economic Right ▶</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="card card-crimson">
+            <h3>Standard Political Compass Position</h3>
+            <p style="margin-top:8px;"><strong>Zone:</strong> Center-Right / Moderate Libertarian (<em>Pragmatic Supply-Side Populism</em>)</p>
+            <ul class="clean-list" style="margin-top:10px;">
+              <li><strong>Economic Axis (Center-Right):</strong> Pro-market incentives with worker guardrails—using the 120% Federal Corporate Super-Tax Credit (and Texas Voluntary Opt-In) to reward companies funding worker HSAs and holiday relief instead of heavy government bureaucracy.</li>
+              <li><strong>Governance Axis (Moderate Libertarian):</strong> Low red tape, high civic responsibility—cutting zoning bottlenecks for entry-level housing, deploying AI-routed $2 micro-transit, and championing voluntary neighbor-to-neighbor aid (The Good Neighbor Standard / Wheelchair Principle).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>The Pragmatist Compass (21st-Century Axes)</h3>
+            <ul class="clean-list" style="margin-top:10px;">
+              <li><strong>Axis 1 — Engineering vs. Dogma:</strong> Policies are judged by hard math, data, and real-world ROI, replacing stale partisan theater (Technologicalism Over Dogma).</li>
+              <li><strong>Axis 2 — Launchpads vs. Dependency:</strong> Time-bound, practical tools (worker HSAs, 60–90 day transitional shelters, starter apartments, and $2 micro-transit) that help citizens stand on their own feet rather than trapping them in endless programs (People-First Economics).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. CULTURE OF LIFE, BORDER SOVEREIGNTY & COMPASSIONATE STEWARDSHIP -->
+    <section id="culture-of-life" class="block">
+      <span class="badge">Creed Pillars I–III</span>
+      <h2>Culture of Life, Border Sovereignty &amp; Compassionate Stewardship</h2>
+
+      <div class="card card-crimson">
+        <h3>Pillar I: The Culture of Life (Moral Logic &amp; Adoption Launchpads)</h3>
+        <ul class="clean-list" style="margin-top:10px;">
+          <li><strong>The "Passenger in the Car" Principle (Duty of Care vs. Inconvenience):</strong> If an innocent person ends up in your car and forcing them out onto the highway will certainly kill them, you do not push them out just because driving them costs extra gas or makes you late. Even when a pregnancy is unplanned or involves real physical and financial hardship, temporary inconvenience never justifies ending a human life.</li>
+          <li><strong>The "Deep Anesthesia" Principle (Personhood Beyond Consciousness):</strong> A surgical patient under deep anesthesia cannot feel pain, think consciously, or breathe without machines—yet they remain a human being with a right to live. Likewise, an unborn child has distinct human DNA and an innate drive to live; temporary inability to feel pain or survive alone does not erase human personhood.</li>
+          <li><strong>Medical Emergencies vs. Intentional Harm:</strong> Life-saving care during tragic medical emergencies (such as ectopic pregnancies) or natural miscarriages is fundamentally different from intentionally ending a healthy human life.</li>
+          <li><strong>Pre-Vetted "Ready Family" Adoption Registry:</strong> Prospective adoptive parents complete FBI/child-welfare background checks, home stability reviews, and parenting classes in advance so expectant mothers considering abortion can connect early with a vetted, loving family ready at birth—bypassing foster care limbo.</li>
+          <li><strong>Expectant Mother Support:</strong> Direct financial, medical, and maternity support through worker HSAs, voluntary corporate incentives, and community networks so carrying a child to term never ruins a mother's livelihood.</li>
+        </ul>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Pillar II: Border Sovereignty ("The Home Door" Doctrine)</h3>
+          <ul class="clean-list" style="margin-top:10px;">
+            <li><strong>Security &amp; Rule of Law:</strong> Physical border infrastructure, smart surveillance, and state-federal coordination to stop cartels, smuggling, and unlawful crossings.</li>
+            <li><strong>Protecting Working-Class Wages:</strong> Preventing illegal labor from undercutting American wages and straining local schools and hospitals.</li>
+            <li><strong>Orderly Front-Door Trade:</strong> Fast-tracking legal commerce and vetted entry through official ports using PAGET's North American Sibling Alliance and cryptographic supply-chain passports.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Pillar III: Compassionate Stewardship</h3>
+          <ul class="clean-list" style="margin-top:10px;">
+            <li><strong>The Phalanx Principle:</strong> Major corporations ($100M+) use voluntary state incentives (Texas Platinum Partners) and 120% federal tax credits to shield worker health and family stability while driving American R&amp;D dominance.</li>
+            <li><strong>The Wheelchair Principle (Good Neighbor Standard):</strong> Bounded, practical neighbor-to-neighbor pushes up the ramp, backed by 60–90 day transitional shelters, $2 AI-routed micro-transit, and starter-home zoning deregulation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 120% SUPER-TAX CREDIT SIMULATOR -->
+    <section id="tax-engine" class="block">
+      <span class="badge">Interactive Tax Math</span>
+      <h2>120% Federal Corporate Super-Tax Credit Simulator ($100M+ Scope)</h2>
+      <p class="lead">
+        Slide the voluntary corporate HSA / holiday / community allocation for a $100M+ enterprise to compare standard tax outflow against the 1.2x super-tax credit impact.
+      </p>
+
+      <div class="slider-box">
+        <label for="hsa-slider"><strong>Direct Worker HSA &amp; Community Allocation ($M):</strong> <span id="hsa-val" style="color:var(--crimson-bright);font-weight:800;">$10M</span></label>
+        <input id="hsa-slider" type="range" min="1" max="50" value="10" oninput="updateTaxSim()" />
+
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">120% Super-Tax Credit</div>
+            <div class="stat-val" id="credit-val">$12.0M</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Net Direct Spend After Credit</div>
+            <div class="stat-val" id="net-cost-val">-$2.0M</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Worker HSA / Relief Pool</div>
+            <div class="stat-val" id="pool-val">$10.0M</div>
+          </div>
+        </div>
+        <p class="track-note">
+          Voluntary holiday and community support covers Thanksgiving, Christmas, and Halloween youth drives without state birthday mandates, leaving small and mid-sized businesses untouched.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. INFRASTRUCTURE, PLAIN-ENGLISH DECODER & 4% PROTOCOL -->
+    <section id="infrastructure" class="block">
+      <span class="badge">Engineering &amp; Plain-English Decoder</span>
+      <h2>Next-Gen Infrastructure, Plain-English Decoder &amp; 4% Protocol</h2>
+      <div class="toggle-bar">
+        <button id="decoder-btn" class="btn" onclick="toggleDecoder()">Switch to Plain-English Decoder</button>
+      </div>
+
+      <div id="tech-view" class="grid-2">
+        <div class="card">
+          <h3>Physical Engineering &amp; Material Science</h3>
+          <ul class="clean-list" style="margin-top:10px;">
+            <li><strong>Self-Healing Bio-Concrete:</strong> Pressure-activated bio-concrete with embedded smart diagnostic loops to double pavement life and catch stress early.</li>
+            <li><strong>Passive Thermal Regulation:</strong> Vanadium dioxide (VO2-x) micro-lattice smart-roof coatings reflecting up to 97% of solar heat above 83°F while insulating below 69°F.</li>
+            <li><strong>Decentralized Clean Energy &amp; Sodium-Ion Storage:</strong> Luminescent Solar Concentrators (LSC) and high-density sodium-ion grid storage to prevent peak-hour spikes.</li>
+            <li><strong>Optimized Urban Forestry:</strong> High-yield urban trees doubling carbon scrubbing with controlled growth footprints.</li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>4% Floor &amp; Crisis Override</h3>
+          <ul class="clean-list" style="margin-top:10px;">
+            <li><strong>4.0% Domestic Return Threshold:</strong> Standard commercial tech transfer proceeds after securing a baseline 4% return for American taxpayers and labs.</li>
+            <li><strong>Crisis Override Protocol:</strong> Automatically suspends profit gating during catastrophic pandemics, biosecurity breaches, or severe shocks so life-saving medical and agricultural tech deploy rapidly.</li>
+            <li><strong>Customs &amp; Supply-Chain Passports:</strong> Strict USMCA origin enforcement and zero-tolerance commercial debarment for bypass attempts.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="decoder-view" class="grid-2 hidden">
+        <div class="card card-crimson">
+          <h3>Plain-English Infrastructure Decoder</h3>
+          <ul class="clean-list" style="margin-top:10px;">
+            <li><strong>Self-Healing Bio-Concrete:</strong> Roads and bridges mixed with harmless mineral-producing bacteria that seal tiny cracks automatically when water gets in—meaning fewer potholes and lower taxes.</li>
+            <li><strong>VO2-x Smart Roof Coatings:</strong> Roof paint that acts like automatic sunglasses—bouncing away scorching summer heat above 83°F and holding indoor warmth when temperatures drop below 69°F.</li>
+            <li><strong>Sodium-Ion Grid Storage:</strong> Giant neighborhood batteries made from abundant table-salt chemistry instead of scarce lithium, keeping power cheap and reliable during heatwaves and freezes.</li>
+            <li><strong>Luminescent Solar Concentrators (LSC):</strong> Tinted building panels and windows that channel sunlight to solar cells at the edges without needing giant desert solar farms.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Plain-English Trade &amp; Economic Decoder</h3>
+          <ul class="clean-list" style="margin-top:10px;">
+            <li><strong>PAGET Sibling Alliance:</strong> Teaming up with Canada and Mexico on raw materials for 20 years while keeping high-paying factory and lab jobs in the U.S.</li>
+            <li><strong>4% Return Floor + Crisis Override:</strong> American taxpayers get paid back first on U.S.-funded tech exports, unless a major emergency hits and fast global deployment saves lives.</li>
+            <li><strong>120% Super-Tax Credit:</strong> Big corporations ($100M+) get $1.20 off their tax bill for every $1.00 they put directly into workers' Health Savings Accounts and community relief.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CITIZEN BLUEPRINT & PUBLIC COMMUNITY WALL -->
+    <section id="blueprint-lab" class="block">
+      <span class="badge">Blueprint, Not a Dictatorship</span>
+      <h2>Citizen Blueprint &amp; Voice Lab</h2>
+      <p class="lead">
+        Without the voice of everyday citizens, no movement belongs in office. Build your own blueprint, propose an improvement, or post constructive pushback to sharpen the platform.
+      </p>
+
+      <div class="card card-crimson">
+        <h3>Submit Your Blueprint or Pushback</h3>
+        <form id="blueprint-form" name="citizen-blueprints" method="POST" data-netlify="true" onsubmit="handleBlueprintSubmit(event)" style="margin-top:14px;">
+          <input type="hidden" name="form-name" value="citizen-blueprints" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="bp-author">Your Name or Moniker (optional)</label>
+              <input id="bp-author" name="author" type="text" placeholder="e.g., Texas Mechanic, Neighbor in Killeen, Anonymous" />
+            </div>
+            <div class="form-group">
+              <label for="bp-category">Platform Focus Area</label>
+              <select id="bp-category" name="category">
+                <option value="People-First Economics & Launchpads">People-First Economics &amp; Launchpads</option>
+                <option value="Culture of Life & Family Support">Culture of Life &amp; Family Support</option>
+                <option value="Border Sovereignty & Trade">Border Sovereignty &amp; Trade</option>
+                <option value="120% Tax Engine & Jobs">120% Tax Engine &amp; Jobs</option>
+                <option value="Infrastructure & Energy">Infrastructure &amp; Energy</option>
+                <option value="Constructive Pushback / Critique">Constructive Pushback / Critique</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Select Priority Chips</label>
+            <div class="chip-group" id="priority-chips">
+              <button type="button" class="chip" onclick="toggleChip(this)">Lower Cost of Living</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Worker HSAs</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Starter Housing</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Strong Borders</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Ready Family Adoption</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Cheap Reliable Power</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Cut Red Tape</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="bp-title">Blueprint Title</label>
+            <input id="bp-title" name="title" type="text" required placeholder="Give your proposal or critique a clear headline" />
+          </div>
+
+          <div class="form-group">
+            <label for="bp-body">Your Idea, Policy Adjustment, or Opinion</label>
+            <textarea id="bp-body" name="body" rows="4" required placeholder="Explain what works, what should change, or how to make this blueprint stronger for working families..."></textarea>
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <button type="submit" class="btn active">Publish Blueprint to Wall</button>
+            <button type="button" class="btn" onclick="copyLatestDraft()">Copy Blueprint Summary</button>
+            <span id="submit-status" style="font-size:0.85rem;color:var(--emerald);"></span>
+          </div>
+        </form>
+      </div>
+
+      <div style="margin-top:24px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+          <h3>Public Blueprints &amp; Citizen Comments</h3>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <select id="filter-cat" onchange="renderPosts()" style="width:auto;">
+              <option value="ALL">All Focus Areas</option>
+              <option value="People-First Economics & Launchpads">People-First Economics &amp; Launchpads</option>
+              <option value="Culture of Life & Family Support">Culture of Life &amp; Family Support</option>
+              <option value="Border Sovereignty & Trade">Border Sovereignty &amp; Trade</option>
+              <option value="120% Tax Engine & Jobs">120% Tax Engine &amp; Jobs</option>
+              <option value="Infrastructure & Energy">Infrastructure &amp; Energy</option>
+              <option value="Constructive Pushback / Critique">Constructive Pushback / Critique</option>
+            </select>
+            <select id="sort-by" onchange="renderPosts()" style="width:auto;">
+              <option value="newest">Newest First</option>
+              <option value="likes">Most Liked</option>
+            </select>
+          </div>
+        </div>
+        <div id="posts-feed"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    The Pragmatist Party — The Platinum Standard · Leading America, Protecting the Planet, Elevating the People
+  </footer>
+
+  <script>
+    const pagetDetails = {
+      P: {
+        title: "P — Pragmatic Progress / Environmental Healing",
+        body: "Replaces regulatory mandates with practical engineering—self-healing bio-concrete, VO2-x smart thermal roofs, decentralized solar, sodium-ion grid storage, and optimized urban forestry—to cut cost of living."
+      },
+      A: {
+        title: "A — American National Dominance",
+        body: "Anchors a 20-year North American Sibling Alliance with Canada and Mexico under USMCA rules to bridge the 5–10 year mineral refining buildout while keeping core IP and advanced fabrication on American soil."
+      },
+      G: {
+        title: "G — Global Prosperity",
+        body: "Pairs infrastructure and clean-energy exports with a 4% domestic return floor and an automatic Crisis Override Protocol during global emergencies."
+      },
+      E: {
+        title: "E — People-First Economics",
+        body: "Focuses on time-bound launchpads—worker HSAs, 60–90 day transitional shelters, starter housing deregulation, and $2 AI-routed micro-transit—rather than permanent dependency."
+      },
+      T: {
+        title: "T — Technologicalism Over Dogma",
+        body: "Evaluates policy through hard math, real-world ROI, and measurable results instead of partisan theater."
+      }
+    };
+
+    const pillarDetails = {
+      "1": {
+        title: "Pillar 1 — Culture of Life",
+        body: "Grounds pro-life policy in the 'Passenger in the Car' and 'Deep Anesthesia' principles, distinguishes medical emergencies and miscarriages from intentional harm, builds a pre-vetted 'Ready Family' adoption registry, and supports expectant mothers."
+      },
+      "2": {
+        title: "Pillar 2 — Border Sovereignty ('The Home Door' Doctrine)",
+        body: "Pairs physical security and rule of law with protection for working-class wages and orderly front-door trade under PAGET and cryptographic supply-chain passports."
+      },
+      "3": {
+        title: "Pillar 3 — Compassionate Stewardship",
+        body: "Combines the Phalanx Principle ($100M+ corporate incentives and 120% tax credits) with the Wheelchair Principle (bounded neighbor-to-neighbor support and practical launchpads)."
+      },
+      "4": {
+        title: "Pillar 4 — Continental Trade & Domestic R&D",
+        body: "Uses a 20-year North American Sibling Alliance, strict origin enforcement, and domestic fabrication to secure supply chains and technological leadership."
+      },
+      "5": {
+        title: "Pillar 5 — Supply-Side Infrastructure",
+        body: "Upgrades public and commercial systems with bio-concrete, VO2-x passive thermal roofs, decentralized solar, sodium-ion batteries, and high-yield urban forestry."
+      },
+      "6": {
+        title: "Pillar 6 — Launchpads Over Dependency",
+        body: "Provides structured bridges—HSAs, transitional housing, starter homes, and $2 micro-transit—so families gain lasting independence."
+      }
+    };
+
+    function setTrack(mode) {
+      document.getElementById("btn-everyday").classList.toggle("active", mode === "everyday");
+      document.getElementById("btn-policy").classList.toggle("active", mode === "policy");
+      document.querySelectorAll("[data-everyday]").forEach((el) => el.classList.toggle("hidden", mode !== "everyday"));
+      document.querySelectorAll("[data-policy]").forEach((el) => el.classList.toggle("hidden", mode !== "policy"));
+    }
+
+    function setPagetMode(mode) {
+      document.querySelectorAll("#paget .toggle-bar .btn").forEach((b) => b.classList.remove("active"));
+      if (mode === "all") {
+        document.getElementById("paget-all-btn").classList.add("active");
+        document.getElementById("paget-all").classList.remove("hidden");
+        document.getElementById("paget-single").classList.add("hidden");
+      } else {
+        document.getElementById("paget-" + mode.toLowerCase() + "-btn").classList.add("active");
+        document.getElementById("paget-all").classList.add("hidden");
+        const box = document.getElementById("paget-single");
+        box.classList.remove("hidden");
+        box.innerHTML = `<div class="badge">PAGET Focus</div><h3>${pagetDetails[mode].title}</h3><p style="margin-top:8px;color:var(--text);">${pagetDetails[mode].body}</p>`;
+      }
+    }
+
+    function setPillarMode(mode) {
+      document.querySelectorAll("#pillars .toggle-bar .btn").forEach((b) => b.classList.remove("active"));
+      if (mode === "all") {
+        document.getElementById("pillar-all-btn").classList.add("active");
+        document.getElementById("pillars-all").classList.remove("hidden");
+        document.getElementById("pillar-single").classList.add("hidden");
+      } else {
+        document.getElementById("pillar-" + mode + "-btn").classList.add("active");
+        document.getElementById("pillars-all").classList.add("hidden");
+        const box = document.getElementById("pillar-single");
+        box.classList.remove("hidden");
+        box.innerHTML = `<div class="badge">Single Pillar View</div><h3>${pillarDetails[mode].title}</h3><p style="margin-top:8px;color:var(--text);">${pillarDetails[mode].body}</p>`;
+      }
+    }
+
+    function updateTaxSim() {
+      const spend = Number(document.getElementById("hsa-slider").value);
+      const credit = spend * 1.2;
+      const netDelta = spend - credit;
+      document.getElementById("hsa-val").textContent = `$${spend}M`;
+      document.getElementById("credit-val").textContent = `$${credit.toFixed(1)}M`;
+      document.getElementById("pool-val").textContent = `$${spend.toFixed(1)}M`;
+      document.getElementById("net-cost-val").textContent = netDelta <= 0 ? `-$${Math.abs(netDelta).toFixed(1)}M tax offset` : `+$${netDelta.toFixed(1)}M`;
+    }
+
+    function toggleDecoder() {
+      const tech = document.getElementById("tech-view");
+      const dec = document.getElementById("decoder-view");
+      const btn = document.getElementById("decoder-btn");
+      const showingDecoder = !dec.classList.contains("hidden");
+      tech.classList.toggle("hidden", !showingDecoder);
+      dec.classList.toggle("hidden", showingDecoder);
+      btn.textContent = showingDecoder ? "Switch to Plain-English Decoder" : "Switch to Technical Engineering View";
+      btn.classList.toggle("active", !showingDecoder);
+    }
+
+    const STORAGE_KEY = "pragmatist_party_blueprints_v1";
+
+    function loadPosts() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function savePosts(posts) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+    }
+
+    function toggleChip(el) {
+      el.classList.toggle("selected");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function handleBlueprintSubmit(e) {
+      e.preventDefault();
+      const author = document.getElementById("bp-author").value.trim() || "Citizen Contributor";
+      const category = document.getElementById("bp-category").value;
+      const title = document.getElementById("bp-title").value.trim();
+      const body = document.getElementById("bp-body").value.trim();
+      const chips = Array.from(document.querySelectorAll("#priority-chips .chip.selected")).map((c) => c.textContent);
+
+      if (!title || !body) return;
+
+      const posts = loadPosts();
+      posts.unshift({
+        id: Date.now(),
+        author,
+        category,
+        title,
+        body,
+        chips,
+        likes: 0,
+        createdAt: new Date().toLocaleDateString(),
+        comments: []
+      });
+      savePosts(posts);
+
+      const formData = new URLSearchParams();
+      formData.append("form-name", "citizen-blueprints");
+      formData.append("author", author);
+      formData.append("category", category);
+      formData.append("title", title);
+      formData.append("body", body);
+      fetch("/", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData.toString()
+      }).catch(() => {});
+
+      document.getElementById("blueprint-form").reset();
+      document.querySelectorAll("#priority-chips .chip").forEach((c) => c.classList.remove("selected"));
+      document.getElementById("submit-status").textContent = "Published to the Blueprint Wall!";
+      setTimeout(() => { document.getElementById("submit-status").textContent = ""; }, 4000);
+      renderPosts();
+    }
+
+    function likePost(id) {
+      const posts = loadPosts();
+      const target = posts.find((p) => p.id === id);
+      if (target) {
+        target.likes += 1;
+        savePosts(posts);
+        renderPosts();
+      }
+    }
+
+    function addComment(id) {
+      const input = document.getElementById("comment-input-" + id);
+      const text = input.value.trim();
+      if (!text) return;
+      const posts = loadPosts();
+      const target = posts.find((p) => p.id === id);
+      if (target) {
+        target.comments.push({
+          text,
+          date: new Date().toLocaleDateString()
+        });
+        savePosts(posts);
+        renderPosts();
+      }
+    }
+
+    function copyLatestDraft() {
+      const author = document.getElementById("bp-author").value.trim() || "Citizen Contributor";
+      const category = document.getElementById("bp-category").value;
+      const title = document.getElementById("bp-title").value.trim() || "(Untitled Blueprint)";
+      const body = document.getElementById("bp-body").value.trim();
+      const summary = `THE PRAGMATIST PARTY — CITIZEN BLUEPRINT
+Title: ${title}
+Focus: ${category}
+By: ${author}
+
+${body}`;
+      navigator.clipboard.writeText(summary).then(() => {
+        document.getElementById("submit-status").textContent = "Blueprint summary copied to clipboard!";
+        setTimeout(() => { document.getElementById("submit-status").textContent = ""; }, 3500);
+      });
+    }
+
+    function renderPosts() {
+      const feed = document.getElementById("posts-feed");
+      const filter = document.getElementById("filter-cat").value;
+      const sortBy = document.getElementById("sort-by").value;
+      let posts = loadPosts();
+
+      if (filter !== "ALL") {
+        posts = posts.filter((p) => p.category === filter);
+      }
+      if (sortBy === "likes") {
+        posts.sort((a, b) => b.likes - a.likes);
+      }
+
+      if (posts.length === 0) {
+        feed.innerHTML = `<div class="card"><p style="color:var(--muted);">No blueprints posted in this view yet. Be the first citizen to submit a proposal or critique above!</p></div>`;
+        return;
+      }
+
+      feed.innerHTML = posts.map((p) => {
+        const chipsHtml = (p.chips || []).map((c) => `<span class="badge" style="margin-right:6px;">${escapeHtml(c)}</span>`).join("");
+        const commentsHtml = (p.comments || []).map((c) => `<div class="comment-item"><strong>Citizen Reply</strong> <span style="color:var(--muted);font-size:0.78rem;">(${escapeHtml(c.date)})</span>: ${escapeHtml(c.text)}</div>`).join("");
+        return `
+          <div class="post-card">
+            <div class="post-meta">
+              <span><strong>${escapeHtml(p.author)}</strong> · ${escapeHtml(p.category)}</span>
+              <span>${escapeHtml(p.createdAt)}</span>
+            </div>
+            <h4 style="font-size:1.15rem;margin-bottom:6px;">${escapeHtml(p.title)}</h4>
+            <div>${chipsHtml}</div>
+            <p style="margin-top:8px;color:var(--text);">${escapeHtml(p.body)}</p>
+            <div class="post-actions">
+              <button type="button" class="btn" onclick="likePost(${p.id})">Like (${p.likes})</button>
+            </div>
+            <div class="comment-box">
+              ${commentsHtml}
+              <div style="display:flex;gap:8px;margin-top:8px;">
+                <input id="comment-input-${p.id}" type="text" placeholder="Add a comment or counter-idea..." />
+                <button type="button" class="btn" onclick="addComment(${p.id})">Reply</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    updateTaxSim();
+    renderPosts();
+  </script>
+</body>
+</html>
